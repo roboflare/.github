@@ -5,17 +5,50 @@ Official logo and wordmark assets for the [roboflare](https://github.com/robofla
 The organization profile README lives in [`profile/README.md`](profile/README.md) and renders the
 mark and wordmark from `profile/assets/`.
 
+## The mark
+
+A hexagonal badge: a solid regular hexagon with the letter **R** cut out of it.
+
+The hexagon is solid, not an outline, and the letter is **knocked out** — the hole takes the colour
+of whatever is behind the mark. That is what lets one asset work on a light page and on a dark one:
+on ivory the R reads as paper, on a dark surface it reads as a void. The `-on-dark` variant draws
+the letter in ivory instead, so on a dark surface the letter never disappears.
+
+The letter is set in the brand typeface, **Poppins SemiBold**, and it is left alone: no cuts, no
+chamfers, no slant. The identity is carried by the type and the colour, not by ornament.
+
+## The wordmark
+
+`ROBOFLARE` is set in the same typeface, in capitals with open tracking, and converted to paths —
+so the wordmark renders identically everywhere and needs no font installed.
+
+It is a **single colour**. The brand lives in one clay tone, and a near-black half of the wordmark
+sitting next to it does not sit with it.
+
+## Palette
+
+| Role | Hex | Where |
+| --- | --- | --- |
+| Clay | `#D97757` | the brand: the badge and the whole wordmark |
+| Slate | `#141413` | the dark ground |
+| Ivory | `#FAF9F5` | the paper: the letter on a dark surface |
+
+The palette is the same warm, paper-and-clay family Anthropic uses, so the brand sits comfortably
+next to it rather than arguing with it.
+
 ## Assets
 
 | File | Use |
 | --- | --- |
-| [`profile/assets/roboflare-mark.svg`](profile/assets/roboflare-mark.svg) | Primary vector mark — favicons, avatars, inline on light and dark backgrounds |
-| [`profile/assets/roboflare-lockup-outlined.svg`](profile/assets/roboflare-lockup-outlined.svg) | Wordmark lockup with the lettering converted to paths (renders identically everywhere) |
+| [`profile/assets/roboflare-mark.svg`](profile/assets/roboflare-mark.svg) | Primary vector mark — avatars, inline on light surfaces |
+| [`profile/assets/roboflare-mark-on-dark.svg`](profile/assets/roboflare-mark-on-dark.svg) | The same badge with the letter in ivory, for dark surfaces |
+| [`profile/assets/roboflare-lockup.svg`](profile/assets/roboflare-lockup.svg) | Wordmark lockup for light surfaces (lettering converted to paths) |
+| [`profile/assets/roboflare-lockup-on-dark.svg`](profile/assets/roboflare-lockup-on-dark.svg) | Wordmark lockup for dark surfaces |
 | [`profile/assets/roboflare-mark-1024.png`](profile/assets/roboflare-mark-1024.png) | Raster mark, 1024 × 1024 — use for the organization avatar upload |
 | [`profile/assets/roboflare-mark-512.png`](profile/assets/roboflare-mark-512.png) | Raster mark, 512 × 512 |
 | [`profile/assets/roboflare-mark-256.png`](profile/assets/roboflare-mark-256.png) | Raster mark, 256 × 256 |
-| [`profile/assets/roboflare-lockup.png`](profile/assets/roboflare-lockup.png) | Raster wordmark lockup, 911 × 155 |
-| [`profile/assets/favicon.ico`](profile/assets/favicon.ico) | Multi-resolution favicon |
+| [`profile/assets/roboflare-lockup.png`](profile/assets/roboflare-lockup.png) | Raster wordmark lockup |
+| [`profile/assets/favicon.ico`](profile/assets/favicon.ico) | Multi-resolution favicon (16 / 32) |
 
 ## Usage
 
@@ -26,27 +59,53 @@ mark and wordmark from `profile/assets/`.
 Reference images from a README with the relative path `assets/roboflare-mark.svg` — GitHub
 resolves these to `https://github.com/roboflare/.github/raw/main/profile/assets/…`.
 
+Pick the variant that matches the surface it lands on, and switch on the reader's theme when you
+can:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/roboflare-lockup-on-dark.svg">
+  <img src="assets/roboflare-lockup.svg" alt="roboflare" height="44" />
+</picture>
+```
+
 ### Clear space and minimum size
 
-Keep a clear space of at least **0.25 × the mark's cap height** on every side. The mark stays
-legible down to **16 px**; below that, use the 1024 PNG rather than scaling the SVG.
+Keep a clear space of at least **0.25 × the badge's height** on every side.
 
-### Colors
+The badge is a solid shape, so it holds together far longer than a stroked outline does: the mark
+is legible down to **16 px**. Below 16 px, use the 1024 PNG rather than scaling the SVG.
 
-| Role | Hex |
-| --- | --- |
-| Violet (letterform) | `#7C3AED` |
-| Orange (counter flare) | `#FF7A1A` |
+### Clear space in the lockup
 
-The mark has a transparent background and reads on both light and dark surfaces.
+The badge is centred on the wordmark's cap-height midline, so its lower vertex dips below the
+baseline. That is deliberate — do not "fix" it by aligning the badge to the baseline.
 
 ## Notes
 
-- The lettering in `roboflare-lockup-outlined.svg` is outlined, not live text, so it needs no
-  font installation and cannot shift between renders.
-- Do not recolor, rotate, shear, or stretch the mark. The orange counter flare stays upright and
-  symmetric — angularity comes from the chamfered letterform corners, not from a tilted star.
+- The lettering in the lockups is outlined, not live text, so it needs no font installation and
+  cannot shift between renders.
+- Do not recolor, rotate, shear, or stretch the mark. The hexagon stays a regular hexagon and the
+  letter stays upright and uncut.
+- The letter in the badge is knocked out of the hexagon — do not fill it in. That negative space is
+  the mark.
+- The wordmark is a single clay colour. Do not split it back into two.
+- The organisation avatar is uploaded through the GitHub UI (Settings → Upload new picture);
+  there is no API for it. Use `profile/assets/roboflare-mark-1024.png`.
+
+## Typeface
+
+The brand typeface is **Poppins SemiBold**. The font file is vendored at
+[`brand/fonts/Poppins-SemiBold.ttf`](brand/fonts/Poppins-SemiBold.ttf) under the
+[SIL Open Font License 1.1](brand/fonts/OFL.txt) so the build is reproducible without installing
+anything.
+
+## Regenerating
+
+Every asset in `profile/assets/` is generated by [`brand/build.py`](brand/build.py). See
+[`brand/README.md`](brand/README.md) for the dependencies and the parameters.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE). The typeface is licensed separately under the OFL — see
+[`brand/fonts/OFL.txt`](brand/fonts/OFL.txt).
